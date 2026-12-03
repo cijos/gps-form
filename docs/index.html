@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a5d3a">
+<title>GPS Form</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>GPS Form</h1>
+  <button id="btnSettings" class="ghost" aria-label="Settings">⚙ Settings</button>
+</header>
+
+<section id="settings" hidden>
+  <h2>Form setup</h2>
+  <label>Google Form pre-filled link
+    <textarea id="cfgLink" rows="3" placeholder="https://docs.google.com/forms/d/e/.../viewform?usp=pp_url&entry.123=X"></textarea>
+  </label>
+  <p class="hint">In Google Forms: ⋮ → <b>Get pre-filled link</b> → type <b>X</b> in the location question → Get link → Copy.</p>
+  <label>Location field ID <input id="cfgEntry" inputmode="numeric" placeholder="e.g. 1426948761"></label>
+  <label>Format
+    <select id="cfgFormat">
+      <option value="comma">9.931200,76.267300</option>
+      <option value="commaspace">9.931200, 76.267300</option>
+      <option value="maps">Google Maps link</option>
+      <option value="full">Lat, Lng (±accuracy m)</option>
+    </select>
+  </label>
+  <label>Show form
+    <select id="cfgView">
+      <option value="embed">Inside the app</option>
+      <option value="page">Full page (works in every browser)</option>
+    </select>
+  </label>
+  <label>Accept GPS when accuracy is within (metres)
+    <input id="cfgAcc" type="number" min="5" max="1000" step="5">
+  </label>
+  <p id="cfgMsg" class="msg"></p>
+  <div class="row">
+    <button id="btnSave">Save</button>
+    <button id="btnShare" class="ghost">Copy setup link</button>
+    <button id="btnCancel" class="ghost">Close</button>
+  </div>
+</section>
+
+<section id="loc">
+  <div id="locStatus" class="status">Tap “Get location” to start.</div>
+  <div id="locCoords" class="coords"></div>
+  <div class="row">
+    <button id="btnLocate">📍 Get location</button>
+    <button id="btnUse" class="ghost" hidden>Use this location</button>
+    <a id="btnOpen" class="button ghost" target="_blank" rel="noopener" hidden>Open full page</a>
+  </div>
+  <p id="openHint" class="hint small" hidden>Form asking you to sign in, or not loading? Tap <b>Open full page</b>, or set Settings → Show form → Full page.</p>
+</section>
+
+<main id="formWrap" hidden>
+  <iframe id="form" title="Google Form" allow="clipboard-write"></iframe>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

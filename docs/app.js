@@ -1,13 +1,15 @@
 'use strict';
 
-// Default form: "Contact information" (Location = short answer field).
+// Default form: "Ongrid Power Plant Check List & Application Form" (Location = short answer field).
 const DEFAULTS = {
-  formId: '1FAIpQLSf1SuQrBaMI6SsSeTmxWNVc8adsWaunbR7MnLCNaCQFIE6I9g',
-  entry: '1426948761',
+  formId: '1FAIpQLSeBAivc92w3GROeE36EfQ_HWClJNjLfBdiaqvxyBQ3re77JAw',
+  entry: '1670013042',
   format: 'comma',
   acc: 50,
   view: 'embed',
 };
+// Former defaults: phones that saved one of these move to the current default form.
+const OLD_FORMS = ['1FAIpQLSf1SuQrBaMI6SsSeTmxWNVc8adsWaunbR7MnLCNaCQFIE6I9g'];
 const KEY = 'gpsform.cfg';
 const WAIT_MS = 20000; // after this, offer the best fix even if not accurate enough
 
@@ -16,7 +18,11 @@ let cfg = loadCfg();
 let watchId = null, best = null, waitTimer = null, confirmRefresh = false, formShown = false;
 
 function loadCfg() {
-  try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; }
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (OLD_FORMS.includes(saved.formId)) { delete saved.formId; delete saved.entry; }
+    return { ...DEFAULTS, ...saved };
+  }
   catch { return { ...DEFAULTS }; }
 }
 function saveCfg(c) { cfg = c; localStorage.setItem(KEY, JSON.stringify(c)); }

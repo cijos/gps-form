@@ -1,5 +1,5 @@
 // Caches the app shell only; the Google Form always loads from the network.
-const CACHE = 'gpsform-v2';
+const CACHE = 'gpsform-v3';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
